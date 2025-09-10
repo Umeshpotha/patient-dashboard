@@ -1,36 +1,123 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 🏥 Patient Dashboard – Next.js Application
 
-## Getting Started
+A **responsive and feature-rich patient data management dashboard** built with **Next.js, TypeScript, and Tailwind CSS**.  
+This application provides a clean interface for viewing, searching, sorting, and filtering patient records.
 
-First, run the development server:
+---
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## ✨ Features
+
+- **Dual Views** – Seamlessly switch between a detailed **Table View** and a visually appealing **Card View**.  
+- **Dynamic Search** – Instantly find patients by name with a **debounced search input** for optimized performance.  
+- **Advanced Filtering** – Filter the patient list by one or more medical issues.  
+- **Multi-field Sorting** – Sort patient data by **name** or **age** in ascending or descending order.  
+- **Pagination** – Efficient navigation for large datasets.  
+- **Modular Architecture** – Clean, scalable, and maintainable component-based structure.  
+- **Responsive Design** – Fully functional across desktops, tablets, and mobile devices.  
+
+---
+
+## 🛠 Tech Stack & Libraries
+
+- **Framework**: [Next.js 14+ (App Router)](https://nextjs.org/)  
+- **Language**: TypeScript  
+- **Styling**: [Tailwind CSS](https://tailwindcss.com/)  
+- **Icons**: [Lucide React](https://lucide.dev/)  
+- **Linting**: ESLint  
+
+---
+
+## 📂 Project Structure
+
+```
+src/
+├── components/
+│   ├── ui/               # Generic, reusable UI components (e.g., Pagination, Tab)
+│   └── dashboard/        # Dashboard-specific components (e.g., CardView, PatientTable)
+├── hooks/                # Custom React hooks (e.g., useDebounce)
+├── lib/                  # Utility functions and helpers (e.g., utils.ts)
+├── types/                # Centralized TypeScript type definitions (index.ts)
+└── app/
+    ├── api/              # API routes for data fetching and filtering
+    └── page.tsx          # Dashboard entry point
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+---
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 🚀 Getting Started
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Follow these instructions to set up the project locally.
 
-## Learn More
+### ✅ Prerequisites
+Ensure you have the following installed:
+- [Node.js](https://nodejs.org/) (v18.17 or later)  
+- npm, yarn, or pnpm  
 
-To learn more about Next.js, take a look at the following resources:
+### 📦 Installation & Setup
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+1. **Clone the repository**  
+   ```bash
+   git clone https://github.com/your-username/patient-dashboard-react.git
+   cd patient-dashboard-react
+   ```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+2. **Install dependencies**  
+   ```bash
+   # Using npm
+   npm install
 
-## Deploy on Vercel
+   # Using yarn
+   yarn install
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+   # Using pnpm
+   pnpm install
+   ```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+3. **Set up environment variables**  
+   Create a `.env.local` file in the project root:
+
+   ```env
+   DATABASE_URL="your_database_connection_string_here"
+   ```
+
+4. **Run the development server**  
+   ```bash
+   npm run dev
+   ```
+
+5. **Open the application**  
+   Visit 👉 [http://localhost:3000](http://localhost:3000) in your browser.  
+
+---
+
+## 🏗 Architectural Decisions
+
+This project is designed for **scalability, maintainability, and performance**.  
+
+### 1. Component-Based Architecture
+- **`components/ui`** → Generic, reusable UI (Pagination, Tab, etc.).  
+- **`components/dashboard`** → Dashboard-specific components (PatientTable, CardView, etc.).  
+
+### 2. Container vs. Presentational Components
+- **Container (Pdashboard.tsx)** → Manages state, data fetching, and user interactions.  
+- **Presentational Components** → Render UI only, unaware of data sources.  
+
+### 3. Server-Side Data Logic via API Routes
+- API routes handle **filtering, sorting, and pagination** on the **server**, improving:
+  - 🔹 Performance (smaller payloads)  
+  - 🔹 Security (no business logic exposed to client)  
+  - 🔹 Scalability (backend logic isolated)  
+
+### 4. Centralized State Management
+- State managed with **React hooks** (`useState`, `useEffect`).  
+- Dashboard state centralized in `Pdashboard.tsx`.  
+- Avoids unnecessary complexity from Redux/Zustand.  
+
+### 5. Performance Optimization with Debouncing
+- Search input is **debounced** with `useDebounce`.  
+- Reduces API calls, saves resources, and improves UX.  
+
+---
+
+## 📌 License
+This project is licensed under the **MIT License** – free to use and modify.
