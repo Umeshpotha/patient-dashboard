@@ -18,7 +18,7 @@ import PatientTable from './PatientTable';
 import CardView from './CardView';
 
 const Pdashboard = () => {
-    // --- STATE MANAGEMENT ---
+   
     const [patients, setPatients] = useState<Patient[]>([]);
     const [isLoading, setIsLoading] = useState(true);
     const [error, setError] = useState<string | null>(null);
@@ -35,7 +35,7 @@ const Pdashboard = () => {
 
     const debouncedSearchTerm = useDebounce(searchTerm, 300);
 
-    // --- DATA FETCHING ---
+   
     useEffect(() => {
         const fetchFilterOptions = async () => {
             try {
@@ -79,7 +79,7 @@ const Pdashboard = () => {
         fetchPatients();
     }, [currentPage, debouncedSearchTerm, activeFilters, sortConfig]);
 
-    // --- EVENT HANDLERS & LOGIC ---
+  
     const handleFilterChange = (issue: string) => {
         setActiveFilters(prev => prev.includes(issue) ? prev.filter(f => f !== issue) : [...prev, issue]);
     };
@@ -102,7 +102,7 @@ const Pdashboard = () => {
         setCurrentPage(1);
     }, [debouncedSearchTerm, activeFilters]);
 
-    // --- RENDER ---
+    
     return (
         <div className="bg-white p-4 font-sans w-full space-y-4 rounded-lg border">
             <div className="flex justify-between items-center">

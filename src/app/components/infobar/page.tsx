@@ -30,7 +30,7 @@ const Infobar = () => {
     return (
         <header className="bg-blue-600 text-white p-8 relative overflow-hidden rounded-t-lg">
           
-            <div className="absolute top-0 right-0 h-full w-full z-0 opacity-20">
+            <div className="absolute  right-0 top-0 w-100 z-0 opacity-30 ">
                 <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" className="overflow-visible">
                     <defs>
                         <pattern id="crosses" patternUnits="userSpaceOnUse" width="80" height="80">
